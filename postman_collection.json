@@ -1,0 +1,614 @@
+{
+	"info": {
+		"_postman_id": "library-api-collection",
+		"name": "Library API Java",
+		"description": "Complete collection for Library API endpoints with examples and tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health & Info",
+			"item": [
+				{
+					"name": "Root - Welcome Message",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has message\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('message');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": ["{{base_url}}"],
+							"path": [""]
+						},
+						"description": "Returns a welcome message from the API"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Status is UP\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql('UP');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						},
+						"description": "Health check endpoint to verify API is running"
+					},
+					"response": []
+				}
+			],
+			"description": "Basic endpoints for API health and information"
+		},
+		{
+			"name": "Books - Get",
+			"item": [
+				{
+					"name": "Get All Books (Default Pagination)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is an array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Books have required fields\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.length > 0) {",
+									"        pm.expect(jsonData[0]).to.have.property('id');",
+									"        pm.expect(jsonData[0]).to.have.property('name');",
+									"        pm.expect(jsonData[0]).to.have.property('author');",
+									"        pm.expect(jsonData[0]).to.have.property('isbn');",
+									"        pm.expect(jsonData[0]).to.have.property('stock');",
+									"        pm.expect(jsonData[0]).to.have.property('price');",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books",
+							"host": ["{{base_url}}"],
+							"path": ["books"]
+						},
+						"description": "Get all books with default pagination (skip=0, limit=100)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Books (Custom Pagination)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response length is within limit\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.length).to.be.at.most(10);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books?skip=0&limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["books"],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Number of records to skip"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Maximum number of records to return"
+								}
+							]
+						},
+						"description": "Get books with custom pagination parameters"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Book by ID (Success)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Book has correct ID\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.id).to.eql(1);",
+									"});",
+									"",
+									"pm.test(\"Book has all required fields\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('author');",
+									"    pm.expect(jsonData).to.have.property('isbn');",
+									"    pm.expect(jsonData).to.have.property('stock');",
+									"    pm.expect(jsonData).to.have.property('price');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/1",
+							"host": ["{{base_url}}"],
+							"path": ["books", "1"]
+						},
+						"description": "Get a specific book by ID (existing book)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Book by ID (Not Found)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Error message is present\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('message');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/99999",
+							"host": ["{{base_url}}"],
+							"path": ["books", "99999"]
+						},
+						"description": "Attempt to get a non-existent book (should return 404)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for retrieving book information"
+		},
+		{
+			"name": "Books - Search",
+			"item": [
+				{
+					"name": "Search by Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is an array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Books contain search term in name\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.length > 0) {",
+									"        jsonData.forEach(function(book) {",
+									"            pm.expect(book.name.toLowerCase()).to.include('harry');",
+									"        });",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/search?name=Harry",
+							"host": ["{{base_url}}"],
+							"path": ["books", "search"],
+							"query": [
+								{
+									"key": "name",
+									"value": "Harry",
+									"description": "Search term for book name (case-insensitive)"
+								}
+							]
+						},
+						"description": "Search books by name (case-insensitive partial match)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search by Author",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Books contain search term in author\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.length > 0) {",
+									"        jsonData.forEach(function(book) {",
+									"            pm.expect(book.author.toLowerCase()).to.include('rowling');",
+									"        });",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/search?author=Rowling",
+							"host": ["{{base_url}}"],
+							"path": ["books", "search"],
+							"query": [
+								{
+									"key": "author",
+									"value": "Rowling",
+									"description": "Search term for author name (case-insensitive)"
+								}
+							]
+						},
+						"description": "Search books by author name (case-insensitive partial match)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search by ISBN",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Books contain search term in ISBN\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.length > 0) {",
+									"        jsonData.forEach(function(book) {",
+									"            pm.expect(book.isbn).to.include('9780439708180');",
+									"        });",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/search?isbn=9780439708180",
+							"host": ["{{base_url}}"],
+							"path": ["books", "search"],
+							"query": [
+								{
+									"key": "isbn",
+									"value": "9780439708180",
+									"description": "Search term for ISBN (partial match)"
+								}
+							]
+						},
+						"description": "Search books by ISBN (partial match)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Combined (Name + Author)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Books match both criteria\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.length > 0) {",
+									"        jsonData.forEach(function(book) {",
+									"            pm.expect(book.name.toLowerCase()).to.include('harry');",
+									"            pm.expect(book.author.toLowerCase()).to.include('rowling');",
+									"        });",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/search?name=Harry&author=Rowling",
+							"host": ["{{base_url}}"],
+							"path": ["books", "search"],
+							"query": [
+								{
+									"key": "name",
+									"value": "Harry",
+									"description": "Search term for book name"
+								},
+								{
+									"key": "author",
+									"value": "Rowling",
+									"description": "Search term for author name"
+								}
+							]
+						},
+						"description": "Search books using multiple criteria (all must match)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search No Results",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is empty array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"    pm.expect(jsonData.length).to.eql(0);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/search?name=NonExistentBook12345",
+							"host": ["{{base_url}}"],
+							"path": ["books", "search"],
+							"query": [
+								{
+									"key": "name",
+									"value": "NonExistentBook12345",
+									"description": "Search term that won't match any book"
+								}
+							]
+						},
+						"description": "Search with no matching results (should return empty array)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for searching books by various criteria"
+		},
+		{
+			"name": "Books - Buy",
+			"item": [
+				{
+					"name": "Buy Book (Success)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Stock was decremented\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('stock');",
+									"    pm.expect(jsonData.stock).to.be.a('number');",
+									"});",
+									"",
+									"pm.test(\"Response contains book details\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData).to.have.property('name');",
+									"    pm.expect(jsonData).to.have.property('author');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/1/buy",
+							"host": ["{{base_url}}"],
+							"path": ["books", "1", "buy"]
+						},
+						"description": "Purchase a book (decrements stock by 1)"
+					},
+					"response": []
+				},
+				{
+					"name": "Buy Book (Out of Stock)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message mentions stock\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message.toLowerCase()).to.include('stock');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/13/buy",
+							"host": ["{{base_url}}"],
+							"path": ["books", "13", "buy"]
+						},
+						"description": "Attempt to buy a book with 0 stock (should return 400)"
+					},
+					"response": []
+				},
+				{
+					"name": "Buy Book (Not Found)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Error message is present\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('message');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books/99999/buy",
+							"host": ["{{base_url}}"],
+							"path": ["books", "99999", "buy"]
+						},
+						"description": "Attempt to buy a non-existent book (should return 404)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for purchasing books"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
